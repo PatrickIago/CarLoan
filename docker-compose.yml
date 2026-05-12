@@ -1,0 +1,25 @@
+services:
+  api:
+    build: .
+    container_name: carloan-api
+    ports:
+      - "5000:8080"
+    depends_on:
+      - sqlserver
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=sqlserver,1433;Database=CarLoanDb;User Id=sa;Password=Senha@123;TrustServerCertificate=True
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: carloan-db
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Senha@123
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+
+volumes:
+  sql_data:
