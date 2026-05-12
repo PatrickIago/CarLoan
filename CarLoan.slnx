@@ -1,16 +1,19 @@
 <Solution>
+  <Folder Name="/Itens de Solução/">
+    <File Path=".gitignore" />
+  </Folder>
   <Folder Name="/Src/" />
   <Folder Name="/Src/1 - Presentation/">
     <File Path="docker-compose.yml" />
-    <Project Path="CarLoan.Presentation/CarLoan.Presentation.csproj" />
+    <Project Path="src/CarLoan.Presentation/CarLoan.Presentation.csproj" />
   </Folder>
   <Folder Name="/Src/2 - Application/">
-    <Project Path="CarLoan.Application/CarLoan.Application.csproj" />
+    <Project Path="src/CarLoan.Application/CarLoan.Application.csproj" />
   </Folder>
   <Folder Name="/Src/3 - Domain/">
-    <Project Path="CarLoan.Domain/CarLoan.Domain.csproj" />
+    <Project Path="src/CarLoan.Domain/CarLoan.Domain.csproj" />
   </Folder>
   <Folder Name="/Src/4 - Infra/">
-    <Project Path="CarLoan.Infra/CarLoan.Infra.csproj" />
+    <Project Path="src/CarLoan.Infra/CarLoan.Infra.csproj" />
   </Folder>
 </Solution>

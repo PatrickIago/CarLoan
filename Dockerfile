@@ -7,11 +7,15 @@ WORKDIR /src
 
 COPY . .
 
-RUN dotnet restore "CarLoan.Presentation/CarLoan.Presentation.csproj"
-RUN dotnet publish "CarLoan.Presentation/CarLoan.Presentation.csproj" -c Release -o /app/publish
+RUN dotnet restore "src/CarLoan.Presentation/CarLoan.Presentation.csproj"
+
+RUN dotnet publish "src/CarLoan.Presentation/CarLoan.Presentation.csproj" \
+    -c Release \
+    -o /app/publish
 
 FROM base AS final
 WORKDIR /app
+
 COPY --from=build /app/publish .
 
 ENTRYPOINT ["dotnet", "CarLoan.Presentation.dll"]
